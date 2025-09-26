@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSE Department Design System - KITS Akshar Institute of Technology */
+
+@layer base {
+  :root {
+    /* CSE Department Brand Colors */
+    --cse-navy: 229 60% 20%;           /* Navy Blue #1A237E */
+    --cse-navy-light: 229 35% 45%;
+    --cse-navy-dark: 229 70% 15%;
+    
+    --cse-teal: 174 100% 29%;          /* Teal Accent #009688 */
+    --cse-teal-light: 174 50% 50%;
+    --cse-teal-glow: 174 100% 29%;
+    
+    --cse-white: 0 0% 100%;            /* Pure White */
+    --cse-gray-light: 0 0% 96%;       /* Light Gray #F5F5F5 */
+    --cse-gray: 0 0% 85%;
+    --cse-gray-dark: 0 0% 40%;
+
+    /* Semantic Design Tokens */
+    --background: var(--cse-white);
+    --foreground: var(--cse-navy);
+
+    --card: var(--cse-white);
+    --card-foreground: var(--cse-navy);
+
+    --primary: var(--cse-navy);
+    --primary-foreground: var(--cse-white);
+
+    --secondary: var(--cse-gray-light);
+    --secondary-foreground: var(--cse-navy);
+
+    --accent: var(--cse-teal);
+    --accent-foreground: var(--cse-white);
+
+    --muted: var(--cse-gray-light);
+    --muted-foreground: var(--cse-gray-dark);
+
+    --border: var(--cse-gray);
+    --input: var(--cse-gray-light);
+    --ring: var(--cse-teal);
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: var(--cse-white);
+
+    --radius: 0.75rem;
+
+    /* CSE Custom Properties */
+    --hero-gradient: linear-gradient(135deg, hsl(var(--cse-navy)), hsl(var(--cse-navy-light)));
+    --card-shadow: 0 4px 20px -4px hsl(var(--cse-navy) / 0.1);
+    --card-shadow-hover: 0 8px 30px -6px hsl(var(--cse-navy) / 0.15);
+    --teal-glow: 0 0 30px hsl(var(--cse-teal) / 0.3);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  /* Custom animations */
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.8s ease-out;
+  }
+
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes glow {
+    from { box-shadow: var(--teal-glow); }
+    to { box-shadow: 0 0 40px hsl(var(--cse-teal) / 0.6); }
+  }
+}
